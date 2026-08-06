@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailClaim — Promo Graphics Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F5F8;
+            --card: #FFFFFF;
+            --card-flat: #ECEDF1;
+            --ink: #1C1F26;
+            --ink-soft: #7C8592;
+            --ink-faint: #A6ACB8;
+            --orange: #E8703A;
+            --orange-soft: #FBE4D8;
+            --green: #4CAF7D;
+            --green-soft: #DBF0E4;
+            --blue: #6B8FE8;
+            --blue-soft: #E1E8FC;
+            --lavender: #8B7FE0;
+            --lavender-soft: #E9E5FB;
+            --line: #E7E8ED;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            padding: 28px 20px 80px;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .top {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow-top {
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 0 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .sub {
+            color: var(--ink-soft);
+            font-size: 14px;
+            max-width: 560px;
+        }
+
+        .global-actions {
+            display: flex;
+            gap: 10px;
+            margin: 18px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 11px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .slide-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 24px;
+            border: 1px solid var(--line);
+        }
+
+        @media (max-width:760px) {
+            .slide-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .preview-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .canvas-frame {
+            width: 220px;
+            height: 391px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--card-flat);
+            position: relative;
+        }
+
+        .canvas-frame canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1080px;
+            height: 1920px;
+            transform: scale(0.2037);
+            transform-origin: top left;
+        }
+
+        .slide-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .controls-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+
+        .field input[type=text],
+        .field textarea {
+            width: 100%;
+            background: var(--card-flat);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+            resize: none;
+        }
+
+        .field textarea {
+            min-height: 56px;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--orange);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--line);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--card-flat);
+            font-size: 13px;
+            color: var(--ink-soft);
+            font-weight: 600;
+            transition: border-color .15s;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--orange);
+        }
+
+        .upload-zone input {
+            display: none;
+        }
+
+        .upload-zone.has-image {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        .accent-swatches {
+            display: flex;
+            gap: 8px;
+        }
+
+        .swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .swatch.active {
+            border-color: var(--ink);
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-row input[type=range] {
+            flex: 1;
+            accent-color: var(--orange);
+        }
+
+        .slider-val {
+            font-size: 12px;
+            color: var(--ink-faint);
+            width: 42px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            border: none;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-download {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .btn-reset {
+            background: var(--card-flat);
+            color: var(--ink-soft);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 11.5px;
+            color: var(--ink-faint);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+        }
+
+        .section-divider {
+            margin: 34px 0 16px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 2px 0 6px;
+        }
+
+        .hero-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            border: 1px solid var(--line);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width:820px) {
+            .hero-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-preview-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .hero-canvas-frame {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--card-flat);
+            position: relative;
+        }
+
+        .hero-canvas-frame canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1600px;
+            height: 900px;
+            transform-origin: top left;
+        }
+
+        .hero-controls-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="top">
+            <div class="eyebrow-top">RailClaim</div>
+            <h1>Promo Graphics Studio</h1>
+            <p class="sub">Upload your 8 screenshots, edit each headline, tilt the phone, then download exact 1080×1920
+                PNGs ready for the Play Store listing.</p>
+        </div>
+
+        <div class="global-actions">
+            <button class="btn btn-primary" id="downloadAllBtn">Download all (8 PNGs)</button>
+            <button class="btn btn-ghost" id="resetAllBtn">Reset all</button>
+        </div>
+
+        <div class="section-divider">
+            <div class="eyebrow-top">Bonus</div>
+            <h2 class="section-title">Hero Poster</h2>
+            <p class="sub">Upload 3 screenshots for a fanned-phone promo poster — headline, subtext, and a "Get it on
+                Google Play" badge included. Landscape, ready to share anywhere.</p>
+        </div>
+
+        <div class="hero-card" id="heroCard">
+            <div class="hero-preview-col">
+                <div class="hero-canvas-frame" style="aspect-ratio: 1024/500;">
+                    <canvas id="heroCanvas" width="1024" height="500"></canvas>
+                </div>
+                <div style="font-size:10.5px;color:var(--ink-faint);text-align:center;">Tip: right-click the preview to
+                    save manually if the button doesn't prompt</div>
+            </div>
+            <div class="hero-controls-col">
+                <div class="row2">
+                    <div class="upload-zone" id="hero-upload-0">📱 Back-left screenshot<input type="file"
+                            accept="image/*" id="hero-file-0"></div>
+                    <div class="upload-zone" id="hero-upload-1">📱 Center screenshot<input type="file" accept="image/*"
+                            id="hero-file-1"></div>
+                </div>
+                <div class="upload-zone" id="hero-upload-2">📱 Back-right screenshot<input type="file" accept="image/*"
+                        id="hero-file-2"></div>
+
+                <div class="field">
+                    <label>Headline (wrap a word in *asterisks* to highlight it in orange)</label>
+                    <textarea id="heroHeadline"></textarea>
+                </div>
+                <div class="field">
+                    <label>Subheadline</label>
+                    <input type="text" id="heroSub" value="Just tap to log Returns, MR and generate PDFs instantly.">
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn-small btn-download" id="heroDownloadBtn">Download PNG</button>
+                    <button class="btn-small btn-reset" id="heroResetBtn">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-divider">
+            <h2 class="section-title">Screenshot Set</h2>
+            <p class="sub">All 8 individual Play Store screenshots below.</p>
+        </div>
+
+        <div class="grid" id="slidesGrid"></div>
+
+        <footer>RailClaim · Promo Graphics Studio</footer>
+    </div>
+
+    <script>
+        const ACCENTS = [
+            { name: 'orange', hex: '#E8703A', soft: '#FBE4D8' },
+            { name: 'blue', hex: '#6B8FE8', soft: '#E1E8FC' },
+            { name: 'green', hex: '#4CAF7D', soft: '#DBF0E4' },
+            { name: 'lavender', hex: '#8B7FE0', soft: '#E9E5FB' },
+        ];
+
+        const DEFAULT_SLIDES = [
+            { eyebrow: 'TTE MITRA', headline: 'Returns in seconds,\nnot stress.', accent: 0 },
+            { eyebrow: 'APPEARANCE', headline: 'Your theme.\nYour rules.', accent: 1 },
+            { eyebrow: 'ALWAYS ON', headline: 'Works even with\nzero signal.', accent: 2 },
+            { eyebrow: 'BACKUP', headline: 'Never lose your\ndata again.', accent: 3 },
+            { eyebrow: 'DOCUMENTS', headline: 'Print-ready PDFs,\none tap away.', accent: 0 },
+            { eyebrow: 'COVER LETTER', headline: 'Cover letters,\nsorted automatically.', accent: 1 },
+            { eyebrow: 'PRIVACY', headline: 'Delete anytime.\nNo questions asked.', accent: 2 },
+            { eyebrow: 'TTE MITRA', headline: 'Built for TTEs, by\nsomeone who gets it.', accent: 3 },
+        ];
+
+        let slides = DEFAULT_SLIDES.map((d, i) => ({
+            id: i,
+            eyebrow: d.eyebrow,
+            headline: d.headline,
+            accent: d.accent,
+            img: null,
+            tilt: 0,
+            zoom: 1,
+            offsetY: 0,
+        }));
+
+        const grid = document.getElementById('slidesGrid');
+
+        function buildCard(slide) {
+            const wrap = document.createElement('div');
+            wrap.className = 'slide-card';
+            wrap.innerHTML = `
+    <div class="preview-col">
+      <div class="slide-num">Slide ${slide.id + 1}</div>
+      <div class="canvas-frame">
+        <canvas id="canvas-${slide.id}" width="1080" height="1920"></canvas>
+      </div>
+      <div style="font-size:10.5px;color:var(--ink-faint);text-align:center;">Tip: if the download button doesn't prompt, right-click the preview above → "Save image as"</div>
+    </div>
+    <div class="controls-col">
+      <div class="upload-zone" id="upload-${slide.id}">
+        📱 Click to upload screenshot
+        <input type="file" accept="image/*" id="file-${slide.id}">
+      </div>
+
+      <div class="field">
+        <label>Eyebrow label</label>
+        <input type="text" id="eyebrow-${slide.id}" value="${slide.eyebrow}">
+      </div>
+
+      <div class="field">
+        <label>Headline (use a new line for line-break)</label>
+        <textarea id="headline-${slide.id}">${slide.headline}</textarea>
+      </div>
+
+      <div class="field">
+        <label>Accent color</label>
+        <div class="accent-swatches" id="swatches-${slide.id}"></div>
+      </div>
+
+      <div class="field">
+        <label>Phone tilt (${'-'}10° to 10°)</label>
+        <div class="slider-row">
+          <input type="range" id="tilt-${slide.id}" min="-10" max="10" step="0.5" value="0">
+          <span class="slider-val" id="tiltval-${slide.id}">0°</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Image zoom</label>
+        <div class="slider-row">
+          <input type="range" id="zoom-${slide.id}" min="80" max="160" step="1" value="100">
+          <span class="slider-val" id="zoomval-${slide.id}">100%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Image vertical position</label>
+        <div class="slider-row">
+          <input type="range" id="offsety-${slide.id}" min="-300" max="300" step="1" value="0">
+          <span class="slider-val" id="offsetyval-${slide.id}">0px</span>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn-small btn-download" id="download-${slide.id}">Download PNG</button>
+        <button class="btn-small btn-reset" id="reset-${slide.id}">Reset</button>
+      </div>
+    </div>
+  `;
+            return wrap;
+        }
+
+        function renderAllCards() {
+            grid.innerHTML = '';
+            slides.forEach(s => grid.appendChild(buildCard(s)));
+            slides.forEach(s => wireCard(s));
+            slides.forEach(s => drawSlide(s));
+        }
+
+        function wireCard(slide) {
+            const id = slide.id;
+
+            // swatches
+            const swatchWrap = document.getElementById(`swatches-${id}`);
+            ACCENTS.forEach((a, idx) => {
+                const sw = document.createElement('div');
+                sw.className = 'swatch' + (idx === slide.accent ? ' active' : '');
+                sw.style.background = a.hex;
+                sw.addEventListener('click', () => {
+                    slide.accent = idx;
+                    swatchWrap.querySelectorAll('.swatch').forEach(el => el.classList.remove('active'));
+                    sw.classList.add('active');
+                    drawSlide(slide);
+                });
+                swatchWrap.appendChild(sw);
+            });
+
+            // upload
+            const uploadZone = document.getElementById(`upload-${id}`);
+            const fileInput = document.getElementById(`file-${id}`);
+            uploadZone.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        slide.img = img;
+                        uploadZone.textContent = '✅ ' + file.name;
+                        uploadZone.classList.add('has-image');
+                        drawSlide(slide);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // text fields
+            document.getElementById(`eyebrow-${id}`).addEventListener('input', (e) => {
+                slide.eyebrow = e.target.value;
+                drawSlide(slide);
+            });
+            document.getElementById(`headline-${id}`).addEventListener('input', (e) => {
+                slide.headline = e.target.value;
+                drawSlide(slide);
+            });
+
+            // sliders
+            const tiltInput = document.getElementById(`tilt-${id}`);
+            const tiltVal = document.getElementById(`tiltval-${id}`);
+            tiltInput.addEventListener('input', (e) => {
+                slide.tilt = parseFloat(e.target.value);
+                tiltVal.textContent = slide.tilt + '°';
+                drawSlide(slide);
+            });
+
+            const zoomInput = document.getElementById(`zoom-${id}`);
+            const zoomVal = document.getElementById(`zoomval-${id}`);
+            zoomInput.addEventListener('input', (e) => {
+                slide.zoom = parseInt(e.target.value) / 100;
+                zoomVal.textContent = e.target.value + '%';
+                drawSlide(slide);
+            });
+
+            const offsetYInput = document.getElementById(`offsety-${id}`);
+            const offsetYVal = document.getElementById(`offsetyval-${id}`);
+            offsetYInput.addEventListener('input', (e) => {
+                slide.offsetY = parseInt(e.target.value);
+                offsetYVal.textContent = e.target.value + 'px';
+                drawSlide(slide);
+            });
+
+            // actions
+            document.getElementById(`download-${id}`).addEventListener('click', () => downloadSlide(slide));
+            document.getElementById(`reset-${id}`).addEventListener('click', () => resetSlide(slide));
+        }
+
+        function resetSlide(slide) {
+            const d = DEFAULT_SLIDES[slide.id];
+            slide.eyebrow = d.eyebrow;
+            slide.headline = d.headline;
+            slide.accent = d.accent;
+            slide.tilt = 0;
+            slide.zoom = 1;
+            slide.offsetY = 0;
+            renderAllCards();
+        }
+
+        document.getElementById('resetAllBtn').addEventListener('click', () => {
+            slides.forEach(s => { s.img = null; });
+            slides = DEFAULT_SLIDES.map((d, i) => ({
+                id: i, eyebrow: d.eyebrow, headline: d.headline, accent: d.accent,
+                img: null, tilt: 0, zoom: 1, offsetY: 0
+            }));
+            renderAllCards();
+        });
+
+        function roundRectPath(ctx, x, y, w, h, r) {
+            const rr = { tl: r, tr: r, br: r, bl: r };
+            if (typeof r === 'object') Object.assign(rr, r);
+            ctx.beginPath();
+            ctx.moveTo(x + rr.tl, y);
+            ctx.lineTo(x + w - rr.tr, y);
+            ctx.arcTo(x + w, y, x + w, y + rr.tr, rr.tr);
+            ctx.lineTo(x + w, y + h - rr.br);
+            ctx.arcTo(x + w, y + h, x + w - rr.br, y + h, rr.br);
+            ctx.lineTo(x + rr.bl, y + h);
+            ctx.arcTo(x, y + h, x, y + h - rr.bl, rr.bl);
+            ctx.lineTo(x, y + rr.tl);
+            ctx.arcTo(x, y, x + rr.tl, y, rr.tl);
+            ctx.closePath();
+        }
+
+        function drawSpacedText(ctx, text, cx, y, letterSpacing) {
+            const widths = [...text].map(ch => ctx.measureText(ch).width);
+            const totalWidth = widths.reduce((a, b) => a + b, 0) + letterSpacing * (text.length - 1);
+            let x = cx - totalWidth / 2;
+            for (let i = 0; i < text.length; i++) {
+                ctx.fillText(text[i], x, y);
+                x += widths[i] + letterSpacing;
+            }
+        }
+
+        function fitHeadlineFontSize(ctx, lines, maxWidth, baseSize) {
+            let size = baseSize;
+            ctx.font = `900 ${size}px Inter, sans-serif`;
+            let maxLineWidth = Math.max(...lines.map(l => ctx.measureText(l).width));
+            while (maxLineWidth > maxWidth && size > 34) {
+                size -= 2;
+                ctx.font = `900 ${size}px Inter, sans-serif`;
+                maxLineWidth = Math.max(...lines.map(l => ctx.measureText(l).width));
+            }
+            return size;
+        }
+
+        function drawSlide(slide) {
+            const canvas = document.getElementById(`canvas-${slide.id}`);
+            const ctx = canvas.getContext('2d');
+            const W = 1080, H = 1920;
+            const accent = ACCENTS[slide.accent];
+
+            ctx.clearRect(0, 0, W, H);
+
+            // background gradient
+            const grad = ctx.createLinearGradient(0, 0, W * 0.5, H * 0.5);
+            grad.addColorStop(0, accent.soft);
+            grad.addColorStop(0.5, '#F4F5F8');
+            grad.addColorStop(1, '#F4F5F8');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, W, H);
+
+            // eyebrow
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = accent.hex;
+            ctx.font = '800 24px Inter, sans-serif';
+            drawSpacedText(ctx, slide.eyebrow.toUpperCase(), W / 2, 108, 4.5);
+
+            // headline
+            const lines = slide.headline.split('\n').filter(l => l.length > 0);
+            const fontSize = fitHeadlineFontSize(ctx, lines, W - 140, 76);
+            const lineHeight = fontSize * 1.1;
+            ctx.font = `900 ${fontSize}px Inter, sans-serif`;
+            ctx.fillStyle = '#1C1F26';
+            ctx.textAlign = 'center';
+            let startY = 190;
+            lines.forEach((line, i) => {
+                ctx.fillText(line, W / 2, startY + i * lineHeight);
+            });
+
+            // phone frame geometry
+            const frameW = 880, frameH = 1180;
+            const frameX = (W - frameW) / 2;
+            const frameY = H - frameH;
+            const border = 14;
+            const radius = 56;
+
+            ctx.save();
+            const cx = frameX + frameW / 2;
+            const cy = H; // pivot near bottom center for natural tilt
+            ctx.translate(cx, cy);
+            ctx.rotate(slide.tilt * Math.PI / 180);
+            ctx.translate(-cx, -cy);
+
+            // phone border shell
+            ctx.fillStyle = '#1C1F26';
+            roundRectPath(ctx, frameX, frameY, frameW, frameH, { tl: radius, tr: radius, br: 0, bl: 0 });
+            ctx.fill();
+
+            // inner white area
+            const innerX = frameX + border;
+            const innerY = frameY + border;
+            const innerW = frameW - border * 2;
+            const innerH = frameH - border;
+
+            ctx.save();
+            roundRectPath(ctx, innerX, innerY, innerW, innerH, { tl: radius - border, tr: radius - border, br: 0, bl: 0 });
+            ctx.clip();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(innerX, innerY, innerW, innerH);
+
+            if (slide.img) {
+                const img = slide.img;
+                const baseScale = innerW / img.width;
+                const scale = baseScale * slide.zoom;
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+                const dx = innerX + (innerW - drawW) / 2;
+                const dy = innerY + slide.offsetY;
+                ctx.drawImage(img, dx, dy, drawW, drawH);
+            } else {
+                // placeholder pattern
+                ctx.fillStyle = '#ECEDF1';
+                ctx.fillRect(innerX, innerY, innerW, innerH);
+                ctx.strokeStyle = '#C7CBD4';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([16, 12]);
+                ctx.strokeRect(innerX + 8, innerY + 8, innerW - 16, innerH - 16);
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#A6ACB8';
+                ctx.font = '700 26px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Upload screenshot', innerX + innerW / 2, innerY + innerH / 2);
+            }
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        function downloadSlide(slide) {
+            return new Promise((resolve) => {
+                const canvas = document.getElementById(`canvas-${slide.id}`);
+                canvas.toBlob((blob) => {
+                    if (!blob) { resolve(); return; }
+                    const url = URL.createObjectURL(blob);
+                    const safeName = slide.eyebrow.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `railclaim-slide-${slide.id + 1}-${safeName}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(url), 2000);
+                    resolve();
+                }, 'image/png');
+            });
+        }
+
+        document.getElementById('downloadAllBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('downloadAllBtn');
+            const originalText = btn.textContent;
+            for (let i = 0; i < slides.length; i++) {
+                btn.textContent = `Downloading ${i + 1} of ${slides.length}...`;
+                await downloadSlide(slides[i]);
+                // small delay so the browser doesn't block rapid-fire downloads
+                await new Promise(res => setTimeout(res, 500));
+            }
+            btn.textContent = originalText;
+        });
+
+        // ---------------- HERO POSTER ----------------
+        let heroState = {
+            imgs: [null, null, null],
+            headline: 'Effortless Returns\n*Tracking* for TTEs',
+            sub: 'Just tap to log Returns, MR and generate PDFs instantly.',
+        };
+
+        function resizeHeroCanvas() {
+            const frame = document.querySelector('.hero-canvas-frame');
+            const canvas = document.getElementById('heroCanvas');
+            if (!frame || !canvas) return;
+            const scale = frame.clientWidth / 1024;
+            canvas.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', resizeHeroCanvas);
+
+        function drawRoundedPhone(ctx, img, cx, cy, w, h, angleDeg, opts) {
+            opts = opts || {};
+            const border = 12, radius = 40;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angleDeg * Math.PI / 180);
+
+            if (opts.shadow !== false) {
+                ctx.save();
+                ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                ctx.shadowBlur = 40;
+                ctx.shadowOffsetY = 18;
+                ctx.fillStyle = '#0A0C10';
+                roundRectPath(ctx, -w / 2, -h / 2, w, h, radius);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.fillStyle = '#1C1F26';
+            roundRectPath(ctx, -w / 2, -h / 2, w, h, radius);
+            ctx.fill();
+
+            const ix = -w / 2 + border, iy = -h / 2 + border, iw = w - border * 2, ih = h - border * 2;
+            ctx.save();
+            roundRectPath(ctx, ix, iy, iw, ih, radius - border);
+            ctx.clip();
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(ix, iy, iw, ih);
+
+            if (img) {
+                const baseScale = iw / img.width;
+                const drawW = img.width * baseScale;
+                const drawH = img.height * baseScale;
+                ctx.drawImage(img, ix, iy, drawW, drawH);
+            } else {
+                ctx.fillStyle = '#ECEDF1';
+                ctx.fillRect(ix, iy, iw, ih);
+                ctx.fillStyle = '#A6ACB8';
+                ctx.font = '700 22px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Upload screenshot', 0, 0);
+            }
+            ctx.restore();
+
+            if (opts.dim) {
+                ctx.fillStyle = `rgba(10,12,16,${opts.dim})`;
+                roundRectPath(ctx, -w / 2, -h / 2, w, h, radius);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function drawStyledLine(ctx, rawLine, x, y, baseFont, accentColor, baseColor) {
+            const parts = rawLine.split('*');
+            ctx.font = baseFont;
+            const widths = parts.map(p => ctx.measureText(p).width);
+            const totalWidth = widths.reduce((a, b) => a + b, 0);
+            let cursorX = x - totalWidth / 2;
+            ctx.textAlign = 'left';
+            parts.forEach((part, i) => {
+                ctx.fillStyle = (i % 2 === 1) ? accentColor : baseColor;
+                ctx.fillText(part, cursorX, y);
+                cursorX += widths[i];
+            });
+        }
+
+        function drawHeroPoster() {
+            const canvas = document.getElementById('heroCanvas');
+            const ctx = canvas.getContext('2d');
+            const W = 1024, H = 500;
+            ctx.clearRect(0, 0, W, H);
+
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, '#1C2333');
+            bg.addColorStop(1, '#141824');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            const glow = ctx.createRadialGradient(W * 0.78, H * 0.25, 50, W * 0.78, H * 0.25, 350);
+            glow.addColorStop(0, 'rgba(232,112,58,0.22)');
+            glow.addColorStop(1, 'rgba(232,112,58,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // text block (left)
+            const textX = 70;
+            let textY = 140;
+            const lines = heroState.headline.split('\n');
+            ctx.textBaseline = 'alphabetic';
+            const headlineFont = '900 50px Inter, sans-serif';
+            const lineHeight = 66;
+            ctx.font = headlineFont;
+            lines.forEach((line, i) => {
+                const parts = line.split('*');
+                let cx = textX;
+                ctx.textAlign = 'left';
+                parts.forEach((part, pi) => {
+                    ctx.fillStyle = (pi % 2 === 1) ? '#F2A469' : '#FFFFFF';
+                    ctx.fillText(part, cx, textY + i * lineHeight);
+                    cx += ctx.measureText(part).width;
+                });
+            });
+
+            const subY = textY + lines.length * lineHeight + 10;
+            ctx.font = '500 26px Inter, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            wrapText(ctx, heroState.sub, textX, subY, 480, 36);
+
+            // badge
+            drawPlayBadge(ctx, textX, H - 100);
+
+            // phones (right, fanned)
+            const pivotX = W - 260, pivotY = H + 60;
+            const phoneW = 200, phoneH = 410;
+
+            drawRoundedPhone(ctx, heroState.imgs[0], pivotX - 100, pivotY - 300, phoneW, phoneH, -16, { dim: 0.28 });
+            drawRoundedPhone(ctx, heroState.imgs[2], pivotX + 130, pivotY - 280, phoneW, phoneH, 16, { dim: 0.28 });
+            drawRoundedPhone(ctx, heroState.imgs[1], pivotX + 15, pivotY - 320, phoneW, phoneH, -2, { dim: 0 });
+        }
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let curY = y;
+            ctx.textAlign = 'left';
+            words.forEach((word) => {
+                const test = line + word + ' ';
+                if (ctx.measureText(test).width > maxWidth && line !== '') {
+                    ctx.fillText(line, x, curY);
+                    line = word + ' ';
+                    curY += lineHeight;
+                } else {
+                    line = test;
+                }
+            });
+            ctx.fillText(line, x, curY);
+        }
+
+        function drawPlayBadge(ctx, x, y) {
+            const w = 240, h = 72;
+            ctx.fillStyle = '#000000';
+            roundRectPath(ctx, x, y, w, h, 10);
+            ctx.fill();
+
+            // simple generic play triangle icon
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.moveTo(x + 25, y + 20);
+            ctx.lineTo(x + 25, y + h - 20);
+            ctx.lineTo(x + 47, y + h / 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText('GET IT ON', x + 62, y + 28);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 24px Inter, sans-serif';
+            ctx.fillText('Google Play', x + 62, y + 55);
+        }
+
+        function wireHero() {
+            document.getElementById('heroHeadline').value = heroState.headline;
+            document.getElementById('heroSub').value = heroState.sub;
+
+            for (let i = 0; i < 3; i++) {
+                const zone = document.getElementById(`hero-upload-${i}`);
+                const file = document.getElementById(`hero-file-${i}`);
+                zone.addEventListener('click', () => file.click());
+                file.addEventListener('change', (e) => {
+                    const f = e.target.files[0];
+                    if (!f) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            heroState.imgs[i] = img;
+                            zone.textContent = '✅ ' + f.name;
+                            zone.classList.add('has-image');
+                            drawHeroPoster();
+                        };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(f);
+                });
+            }
+
+            document.getElementById('heroHeadline').addEventListener('input', (e) => {
+                heroState.headline = e.target.value;
+                drawHeroPoster();
+            });
+            document.getElementById('heroSub').addEventListener('input', (e) => {
+                heroState.sub = e.target.value;
+                drawHeroPoster();
+            });
+
+            document.getElementById('heroDownloadBtn').addEventListener('click', () => {
+                const canvas = document.getElementById('heroCanvas');
+                canvas.toBlob((blob) => {
+                    if (!blob) return;
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'railclaim-hero-poster.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(url), 2000);
+                }, 'image/png');
+            });
+
+            document.getElementById('heroResetBtn').addEventListener('click', () => {
+                heroState = {
+                    imgs: [null, null, null],
+                    headline: 'Effortless Returns\n*Tracking* for TTEs',
+                    sub: 'Just tap to log Returns, MR and generate PDFs instantly.',
+                };
+                document.getElementById('heroHeadline').value = heroState.headline;
+                document.getElementById('heroSub').value = heroState.sub;
+                for (let i = 0; i < 3; i++) {
+                    const zone = document.getElementById(`hero-upload-${i}`);
+                    zone.textContent = '📱 ' + ['Back-left', 'Center', 'Back-right'][i] + ' screenshot';
+                    zone.classList.remove('has-image');
+                }
+                drawHeroPoster();
+            });
+
+            resizeHeroCanvas();
+            drawHeroPoster();
+        }
+        // ---------------- END HERO POSTER ----------------
+
+        // wait for fonts before first draw
+        document.fonts.load('900 76px Inter').then(() => {
+            document.fonts.load('800 24px Inter').then(() => {
+                renderAllCards();
+                wireHero();
+            });
+        });
+        // fallback in case fonts API is slow
+        setTimeout(() => { if (grid.children.length === 0) { renderAllCards(); wireHero(); } }, 800);
+    </script>
+</body>
+
+</html>

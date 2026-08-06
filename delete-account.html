@@ -1,0 +1,323 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>RailClaim - Account Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e1e3e4",
+                      "secondary": "#5d5e61",
+                      "on-tertiary-fixed-variant": "#3f484f",
+                      "secondary-fixed": "#e2e2e5",
+                      "tertiary-fixed": "#dbe4ed",
+                      "on-background": "#191c1d",
+                      "on-secondary-fixed-variant": "#454749",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#1a1c1e",
+                      "outline-variant": "#e2bfb0",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e1e3e4",
+                      "on-surface-variant": "#5a4136",
+                      "on-tertiary-fixed": "#141d23",
+                      "surface-dim": "#d9dadb",
+                      "on-error-container": "#93000a",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#c6c6c9",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#919aa2",
+                      "surface-container-high": "#e7e8e9",
+                      "primary-fixed": "#ffdbcc",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#8e7164",
+                      "on-primary-fixed": "#351000",
+                      "primary-container": "#ff6b00",
+                      "tertiary-fixed-dim": "#bfc8d0",
+                      "on-secondary-container": "#636467",
+                      "surface-container-low": "#f3f4f5",
+                      "inverse-primary": "#ffb693",
+                      "surface-tint": "#a04100",
+                      "surface-bright": "#f8f9fa",
+                      "primary": "#a04100",
+                      "on-primary-fixed-variant": "#7a3000",
+                      "on-surface": "#191c1d",
+                      "secondary-container": "#e2e2e5",
+                      "primary-fixed-dim": "#ffb693",
+                      "tertiary": "#575f67",
+                      "background": "#f8f9fa",
+                      "surface": "#f8f9fa",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "inverse-on-surface": "#f0f1f2",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#2e3132",
+                      "on-primary-container": "#572000",
+                      "on-tertiary-container": "#293239"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "space-lg": "1.5rem",
+                      "space-xl": "2rem",
+                      "card-gap": "1.25rem",
+                      "gutter": "1rem",
+                      "container-margin": "1rem",
+                      "space-sm": "0.5rem",
+                      "space-xs": "0.25rem",
+                      "space-md": "1rem"
+              },
+              "fontFamily": {
+                      "label-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .ambient-shadow-card {
+                box-shadow: 0px 4px 20px rgba(0,0,0,0.05);
+            }
+            .ambient-shadow-elevated {
+                box-shadow: 0px 8px 24px rgba(0,0,0,0.12);
+            }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface w-full top-0 shadow-sm dark:bg-surface-container sticky z-50 px-gutter py-space-md mx-auto">
+<div class="flex justify-between items-center max-w-[1024px] mx-auto w-full">
+<div class="flex items-center gap-2">
+<img alt="RailClaim Logo" class="h-10 w-10 rounded-md object-cover" src="assets/app-icon-fixed.png">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-container">RailClaim</span>
+</div>
+<div class="hidden md:flex items-center space-x-space-lg">
+<a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="taclaim.html">Features</a>
+<a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="taclaim.html">Benefits</a>
+<a class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="privacypolicy.html">Privacy</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors duration-200 active:scale-95 transition-transform" href="delete-account.html">Account</a>
+</div>
+<a href="https://play.google.com/store/apps/details?id=com.railclaim.app" class="bg-primary-container text-on-primary font-label-lg text-label-lg px-5 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform flex items-center gap-2">
+  <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24">
+    <path d="M5,3.03C4.84,3.03 4.67,3.1 4.54,3.22L12.5,11.18L16.27,7.41L5.86,3.15C5.58,3.04 5.28,2.99 5,3.03M3.24,3.58C3.1,3.75 3.03,3.97 3.03,4.22V19.78C3.03,20.03 3.1,20.25 3.24,20.42L11.79,12L3.24,3.58M17.47,8.08L13.22,12.33L17.47,16.58L20.86,14.65C21.67,14.19 22,13.4 22,12.33C22,11.26 21.67,10.47 20.86,10L17.47,8.08M12.5,13.48L4.54,21.44C4.68,21.57 4.86,21.63 5.05,21.63C5.27,21.63 5.5,21.58 5.72,21.49L16.27,17.25L12.5,13.48Z"/>
+  </svg>
+  <span>Download</span>
+</a>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1024px] mx-auto px-gutter py-space-xl flex flex-col md:flex-row gap-card-gap">
+<!-- Sidebar Navigation (Desktop) -->
+
+<!-- Main Form Area -->
+<div class="flex-grow max-w-2xl mx-auto w-full">
+<div class="mb-space-lg">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Account Management</h1>
+<p class="font-body-lg text-body-lg text-secondary">Manage your personal data and account status.</p>
+</div>
+<!-- Delete Account Card -->
+<div class="bg-surface-container-lowest rounded-xl ambient-shadow-card border border-surface-variant overflow-hidden">
+<div class="p-space-lg border-b border-surface-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+                        Delete Account &amp; Data
+                    </h2>
+</div>
+<div class="p-space-lg space-y-space-lg">
+<!-- Warning Banner -->
+<div class="bg-error-container text-on-error-container p-4 rounded-lg flex items-start gap-3 border border-[#ffb4ab]">
+<span class="material-symbols-outlined mt-0.5">info</span>
+<div>
+<p class="font-label-lg text-label-lg mb-1">This action is permanent and cannot be undone.</p>
+<p class="font-body-md text-body-md opacity-90">All your active claims, travel history, and personal data will be permanently erased from our systems in accordance with our privacy policy.</p>
+</div>
+</div>
+<!-- Form -->
+<form class="space-y-space-lg" id="deleteForm">
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="name">Full Name</label>
+<input class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3" id="name" name="name" placeholder="As on your account" type="text" required>
+</div>
+
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="contact">Registered Email Address</label>
+<input class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3" id="contact" name="contact" placeholder="Email linked to your account" type="email" required>
+</div>
+
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="reason">Reason for Deletion</label>
+<div class="relative">
+<select class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3 appearance-none" id="reason" name="reason" required>
+<option disabled="" selected="" value="">Please select a reason...</option>
+<option value="no_longer_needed">I no longer need the service</option>
+<option value="privacy">Privacy concerns</option>
+<option value="too_complex">Too complex to use</option>
+<option value="other">Other</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-secondary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="feedback">Additional Feedback (Optional)</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3 placeholder-secondary" id="feedback" name="feedback" placeholder="Help us improve by telling us why you're leaving..." rows="4"></textarea>
+</div>
+
+<div class="pt-space-md border-t border-surface-variant flex flex-col sm:flex-row gap-4 justify-end items-center">
+<button class="w-full sm:w-auto px-6 py-2.5 font-label-lg text-label-lg text-secondary hover:text-on-surface hover:bg-surface-container rounded-full transition-colors" type="button" onclick="window.history.back()">
+                                Cancel
+                            </button>
+<button class="w-full sm:w-auto bg-error text-on-error font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:bg-on-error-container transition-colors ambient-shadow-elevated flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                                Send OTP Code
+                            </button>
+</div>
+</form>
+
+<!-- OTP Form (Hidden by default) -->
+<div class="space-y-space-lg hidden" id="otpCard">
+<div class="space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="otp">Enter 6-digit Verification OTP</label>
+<input class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3 text-center tracking-[6px] text-2xl font-bold" id="otp" name="otp" placeholder="000000" maxlength="6" type="text">
+</div>
+<div class="pt-space-md border-t border-surface-variant flex flex-col sm:flex-row gap-4 justify-end items-center">
+<button class="w-full sm:w-auto px-6 py-2.5 font-label-lg text-label-lg text-secondary hover:text-on-surface hover:bg-surface-container rounded-full transition-colors" type="button" id="backToForm">
+                                Back
+                            </button>
+<button class="w-full sm:w-auto bg-error text-on-error font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:bg-on-error-container transition-colors ambient-shadow-elevated flex items-center justify-center gap-2" type="button" id="verifyOtpBtn">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+                                Confirm Permanent Deletion
+                            </button>
+</div>
+<div id="otpError" class="text-error font-semibold text-center text-body-md hidden mt-4"></div>
+</div>
+
+<!-- Success Confirmation (Hidden by default) -->
+<div class="space-y-space-lg text-center hidden py-8" id="confirmationCard">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 text-primary flex items-center justify-center mx-auto mb-4">
+    <span class="material-symbols-outlined text-3xl">check_circle</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Account Deleted</h2>
+<p class="font-body-md text-on-surface-variant">Your account and all associated data have been permanently erased.</p>
+</div>
+
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant w-full bottom-0 flat no shadows w-full py-space-xl px-gutter flex flex-col md:flex-row justify-between items-center max-w-[1024px] mx-auto mt-auto">
+<div class="mb-4 md:mb-0">
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-container">RailClaim</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">© 2024 RailClaim. All Rights Reserved.</p>
+</div>
+<div class="flex flex-wrap gap-4 md:gap-space-lg justify-center">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Support</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="privacypolicy.html">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-secondary-fixed hover:text-primary underline transition-all opacity-80 hover:opacity-100" href="delete-account.html">Account Deletion</a>
+</div>
+</footer>
+
+<script>
+  const API_BASE = 'https://tte-one.vercel.app/api'; 
+  let userEmail = '';
+  let userReason = '';
+
+  document.getElementById('deleteForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    userEmail = formData.get('contact').trim();
+    userReason = formData.get('reason');
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.textContent = 'SENDING OTP...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/send-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: userEmail, type: 'delete_account' })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to send OTP');
+      
+      document.getElementById('deleteForm').classList.add('hidden');
+      document.getElementById('otpCard').classList.remove('hidden');
+    } catch (err) {
+      alert('Error: ' + err.message);
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  });
+
+  document.getElementById('backToForm').addEventListener('click', function(){
+    document.getElementById('otpCard').classList.add('hidden');
+    document.getElementById('deleteForm').classList.remove('hidden');
+  });
+
+  document.getElementById('verifyOtpBtn').addEventListener('click', async function(){
+    const otp = document.getElementById('otp').value.trim();
+    if (!otp) return;
+    const btn = this;
+    const originalText = btn.innerHTML;
+    btn.textContent = 'DELETING...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    const errorEl = document.getElementById('otpError');
+    errorEl.classList.add('hidden');
+
+    try {
+      const res = await fetch(`${API_BASE}/auth/web-delete-account`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: userEmail, otp, reason: userReason })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to delete account');
+      document.getElementById('otpCard').classList.add('hidden');
+      document.getElementById('confirmationCard').classList.remove('hidden');
+    } catch (err) {
+      errorEl.textContent = 'Error: ' + err.message;
+      errorEl.classList.remove('hidden');
+    } finally {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  });
+</script>
+</body></html>
