@@ -197,9 +197,9 @@
 <button class="w-full sm:w-auto px-6 py-2.5 font-label-lg text-label-lg text-secondary hover:text-on-surface hover:bg-surface-container rounded-full transition-colors" type="button" onclick="window.history.back()">
                                 Cancel
                             </button>
-<button class="w-full sm:w-auto bg-error text-on-error font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:bg-on-error-container transition-colors ambient-shadow-elevated flex items-center justify-center gap-2" type="submit">
+<button class="w-full sm:w-auto bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:opacity-90 active:scale-95 transition-transform flex items-center justify-center gap-2" type="submit">
 <span class="material-symbols-outlined text-[18px]">send</span>
-                                Send OTP Code
+                                Delete your account and data
                             </button>
 </div>
 </form>
@@ -210,13 +210,19 @@
 <label class="block font-label-lg text-label-lg text-on-surface" for="otp">Enter 6-digit Verification OTP</label>
 <input class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg focus:ring-primary focus:border-primary block p-3 text-center tracking-[6px] text-2xl font-bold" id="otp" name="otp" placeholder="000000" maxlength="6" type="text">
 </div>
+<div class="flex items-start gap-3 mt-4 mb-2">
+    <input type="checkbox" id="disclaimerCheck" class="mt-1 rounded border-outline-variant text-primary focus:ring-primary">
+    <label for="disclaimerCheck" class="font-body-md text-body-md text-secondary">
+        I understand that all my data and account will be deleted in real time and this action is irreversible.
+    </label>
+</div>
 <div class="pt-space-md border-t border-surface-variant flex flex-col sm:flex-row gap-4 justify-end items-center">
 <button class="w-full sm:w-auto px-6 py-2.5 font-label-lg text-label-lg text-secondary hover:text-on-surface hover:bg-surface-container rounded-full transition-colors" type="button" id="backToForm">
                                 Back
                             </button>
-<button class="w-full sm:w-auto bg-error text-on-error font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:bg-on-error-container transition-colors ambient-shadow-elevated flex items-center justify-center gap-2" type="button" id="verifyOtpBtn">
+<button class="w-full sm:w-auto bg-primary-container text-on-primary font-label-lg text-label-lg px-6 py-2.5 rounded-full hover:opacity-90 active:scale-95 transition-transform flex items-center justify-center gap-2" type="button" id="verifyOtpBtn">
 <span class="material-symbols-outlined text-[18px]">delete_forever</span>
-                                Confirm Permanent Deletion
+                                Confirm Delete account and Data
                             </button>
 </div>
 <div id="otpError" class="text-error font-semibold text-center text-body-md hidden mt-4"></div>
@@ -291,7 +297,15 @@
 
   document.getElementById('verifyOtpBtn').addEventListener('click', async function(){
     const otp = document.getElementById('otp').value.trim();
+    const errorEl = document.getElementById('otpError');
     if (!otp) return;
+    
+    if (!document.getElementById('disclaimerCheck').checked) {
+      errorEl.textContent = 'Please accept the disclaimer before proceeding.';
+      errorEl.classList.remove('hidden');
+      return;
+    }
+    
     const btn = this;
     const originalText = btn.innerHTML;
     btn.textContent = 'DELETING...';
