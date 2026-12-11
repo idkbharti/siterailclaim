@@ -1,0 +1,8 @@
+# Grok/App Builder workspace metadata is not part of the deployable app.
+.grok/
+.node_modules.lock
+.env
+.env.*
+node_modules/
+dist/
+.wrangler/

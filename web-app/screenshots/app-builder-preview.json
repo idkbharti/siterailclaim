@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Railway paperwork, organised | RailClaim",
+      "hasCanvas": false,
+      "bodyTextLen": 2576,
+      "bodyTextHash": "46a30d5ee011f70e860bb73ce3f0910aed0fe4f019dc2a52e33323fe35e9c62f",
+      "bodyTextPrefix": "Skip to content RailClaim Features Calculators Sources Privacy T",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Railway paperwork, organised | RailClaim",
+      "hasCanvas": false,
+      "bodyTextLen": 2543,
+      "bodyTextHash": "ce70314d52004a8a43c97041f9c0516dbeba988ef6032fd7b1ca2760f02a394a",
+      "bodyTextPrefix": "Skip to content RailClaim Download Open menu FOR RAILWAY STAFF R",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

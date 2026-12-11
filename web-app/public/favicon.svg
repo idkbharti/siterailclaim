@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="RailClaim">
+  <rect width="32" height="32" rx="7" fill="#A04100"/>
+  <path fill="#FFDBCC" d="M8 6.5h11.2L24.5 11.8V24.2a2.2 2.2 0 0 1-2.2 2.2H8a2.2 2.2 0 0 1-2.2-2.2V8.7A2.2 2.2 0 0 1 8 6.5z"/>
+  <path fill="#F8FAFC" d="M19.2 6.5 24.5 11.8h-5.3z"/>
+  <path fill="#A04100" d="M9.2 16.2h9.2v1.4H9.2zm0 3.2h7.2v1.4H9.2z"/>
+</svg>
