@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://idkbharti.github.io/siterailclaim/sitemap.xml
