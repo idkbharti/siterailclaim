@@ -59,6 +59,7 @@
       body[data-view="legal"] main section p, body[data-view="legal"] main section li { color:#5b6b83; font-size:1rem; line-height:1.7; }
       body[data-view="legal"] main section a { color:#a04100; text-decoration:underline; text-underline-offset:3px; }
       body[data-view="legal"] main section .material-symbols-outlined { color:#a04100; }
+      body[data-view="legal"] .material-symbols-outlined { font-family:"Material Symbols Outlined" !important; font-weight:normal; font-style:normal; font-size:1.45em; line-height:1; letter-spacing:normal; text-transform:none; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-feature-settings:"liga"; -webkit-font-smoothing:antialiased; }
       body[data-view="legal"] main:has(form#deleteForm) { max-width:1140px; }
       body[data-view="legal"] main:has(form#deleteForm) > div:has(form#deleteForm) { width:100%; max-width:760px; margin:0 auto; }
       body[data-view="legal"] main:has(form#deleteForm) h1 { margin-bottom:10px; }
