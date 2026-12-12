@@ -173,3 +173,53 @@ main section, main:has(form#deleteForm) > div:has(form#deleteForm) {
   box-shadow: 0 8px 22px rgba(45,36,31,.08) !important;
 }
 main section p, main section li { color: #66574f !important; }
+
+/* The final legal-page compositions use editorial text for privacy and terms,
+   while account deletion keeps one focused form card. */
+.legal-eyebrow {
+  margin: 0 0 2.25rem !important;
+  color: #98502d !important;
+  font-size: .95rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase;
+}
+.legal-meta { margin: .35rem 0 !important; color: #2d241f !important; font-size: 1.05rem !important; }
+body:not(:has(form#deleteForm)) main section {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  animation: none !important;
+}
+body:not(:has(form#deleteForm)) main section:hover { transform: none !important; box-shadow: none !important; }
+body:not(:has(form#deleteForm)) main section h2 {
+  margin-top: 2.6rem !important;
+  margin-bottom: 1rem !important;
+  font-size: clamp(1.55rem, 3vw, 2.1rem) !important;
+}
+body:not(:has(form#deleteForm)) main section .material-symbols-outlined { display: none !important; }
+body:not(:has(form#deleteForm)) main section > div.absolute { display: none !important; }
+body:has(form#deleteForm) main > div:has(form#deleteForm) {
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:has(form#deleteForm) main > div:has(form#deleteForm) > div:has(form#deleteForm) {
+  margin-top: 2rem !important;
+  padding: clamp(1.5rem, 3vw, 2.25rem) !important;
+  background: #fff !important;
+  border: 1px solid #eadfd4 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(45,36,31,.08) !important;
+}
+@media (max-width: 700px) {
+  .legal-eyebrow { margin-bottom: 1.5rem !important; }
+  body:has(form#deleteForm) main > div:has(form#deleteForm) { margin-inline: 0 !important; }
+}

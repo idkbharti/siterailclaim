@@ -76,6 +76,15 @@
       body[data-view="legal"] main:has(form#deleteForm) button { min-height:44px; padding:10px 18px; border-radius:14px; font:600 .95rem/1.2 "Source Sans 3", sans-serif; cursor:pointer; }
       body[data-view="legal"] main:has(form#deleteForm) button[type="submit"], body[data-view="legal"] main:has(form#deleteForm) #verifyOtpBtn { background:#a04100; color:#fff; border:0; }
       body[data-view="legal"] main:has(form#deleteForm) #otpCard, body[data-view="legal"] main:has(form#deleteForm) #confirmationCard { max-width:100%; }
+      body[data-view="legal"] .legal-eyebrow { margin:0 0 2.25rem; color:#98502d; font-size:.95rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+      body[data-view="legal"] .legal-meta { margin:.35rem 0; color:#2d241f; font-size:1.05rem; }
+      body[data-view="legal"]:not(:has(form#deleteForm)) main section { background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; overflow:visible; animation:none; }
+      body[data-view="legal"]:not(:has(form#deleteForm)) main section:hover { transform:none; box-shadow:none; }
+      body[data-view="legal"]:not(:has(form#deleteForm)) main section h2 { margin-top:2.6rem; }
+      body[data-view="legal"]:not(:has(form#deleteForm)) main section .material-symbols-outlined,
+      body[data-view="legal"]:not(:has(form#deleteForm)) main section > div.absolute { display:none; }
+      body[data-view="legal"]:has(form#deleteForm) main > div:has(form#deleteForm) { max-width:760px; margin:0 auto; padding:0; background:transparent; border:0; box-shadow:none; }
+      body[data-view="legal"]:has(form#deleteForm) main > div:has(form#deleteForm) > div:has(form#deleteForm) { margin-top:2rem; padding:clamp(1.5rem,3vw,2.25rem); background:#fff; border:1px solid #eadfd4; border-radius:16px; box-shadow:0 8px 22px rgba(45,36,31,.08); }
       @media (max-width:700px) { body[data-view="legal"] main { padding-inline:16px; } }
     `;
     document.head.appendChild(legalStyles);
