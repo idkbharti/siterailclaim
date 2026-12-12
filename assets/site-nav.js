@@ -4,7 +4,13 @@
   var legalPaths = new Set(['privacypolicy.html', 'termsofuse.html', 'delete-account.html']);
   var legalRoutes = { '#privacy': 'privacypolicy.html', '#terms': 'termsofuse.html', '#delete-account': 'delete-account.html' };
   var legalHashes = { 'privacypolicy.html': '#privacy', 'termsofuse.html': '#terms', 'delete-account.html': '#delete-account' };
-  var legalRoutePaths = { '/privacy': 'privacypolicy.html', '/terms': 'termsofuse.html', '/delete-account': 'delete-account.html' };
+  var legalRoutePaths = {
+    '/privacy': 'privacypolicy.html',
+    '/policy': 'privacypolicy.html',
+    '/terms': 'termsofuse.html',
+    '/delete': 'delete-account.html',
+    '/delete-account': 'delete-account.html'
+  };
   var homeMain = document.querySelector('main');
   if (!homeMain) return;
   var initialPath = pathFor(location.href);
@@ -140,7 +146,7 @@
     if (legalPaths.has(path)) {
       event.preventDefault();
       loadView(url.href, true, '/' + ({ 'privacypolicy.html': 'privacy', 'termsofuse.html': 'terms', 'delete-account.html': 'delete-account' }[path] || ''));
-    } else if (path === 'index.html' && document.body.dataset.view === 'legal') {
+    } else if ((path === 'index.html' || url.pathname === '/') && document.body.dataset.view === 'legal') {
       event.preventDefault();
       restoreHome(true);
     }
