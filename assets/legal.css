@@ -176,6 +176,16 @@ main section p, main section li { color: #66574f !important; }
 
 /* The final legal-page compositions use editorial text for privacy and terms,
    while account deletion keeps one focused form card. */
+/* Exact palette copied from index.html: --brown #8F4E2A, --ink #241c18,
+   --muted #594d46, --paper #fffdf9, --line #e5d7ca. */
+body { color: #241c18 !important; font-size: 18px !important; }
+main h1, main h2, main h3 { color: #241c18 !important; }
+main > div:first-child p, main section p, main section li { color: #594d46 !important; }
+.brand, .navlinks a:hover { color: #8f4e2a !important; }
+.navlinks a { color: #594d46 !important; }
+.navlinks a.btn { background: #8f4e2a !important; border-color: #8f4e2a !important; }
+.legal-eyebrow { color: #8f4e2a !important; }
+.legal-meta { color: #241c18 !important; }
 .legal-eyebrow {
   margin: 0 0 2.25rem !important;
   color: #98502d !important;

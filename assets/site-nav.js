@@ -85,6 +85,11 @@
       body[data-view="legal"]:not(:has(form#deleteForm)) main section > div.absolute { display:none; }
       body[data-view="legal"]:has(form#deleteForm) main > div:has(form#deleteForm) { max-width:760px; margin:0 auto; padding:0; background:transparent; border:0; box-shadow:none; }
       body[data-view="legal"]:has(form#deleteForm) main > div:has(form#deleteForm) > div:has(form#deleteForm) { margin-top:2rem; padding:clamp(1.5rem,3vw,2.25rem); background:#fff; border:1px solid #eadfd4; border-radius:16px; box-shadow:0 8px 22px rgba(45,36,31,.08); }
+      body[data-view="legal"] { color:#241c18; font-size:18px; }
+      body[data-view="legal"] main h1, body[data-view="legal"] main h2, body[data-view="legal"] main h3 { color:#241c18; }
+      body[data-view="legal"] main > div:first-child p, body[data-view="legal"] main section p, body[data-view="legal"] main section li { color:#594d46; }
+      body[data-view="legal"] .legal-eyebrow { color:#8f4e2a; }
+      body[data-view="legal"] .legal-meta { color:#241c18; }
       @media (max-width:700px) { body[data-view="legal"] main { padding-inline:16px; } }
     `;
     document.head.appendChild(legalStyles);
